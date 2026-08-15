@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日多益練習 - 0815</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f9f9f9; }
+        .container { background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .part-title { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-top: 30px; }
+        .question-block { margin-bottom: 25px; }
+        .options label { display: block; margin: 8px 0; cursor: pointer; }
+        .reading-text { background-color: #f1f8ff; padding: 15px; border-left: 4px solid #3498db; margin-bottom: 15px; }
+        button { background-color: #3498db; color: white; border: none; padding: 10px 20px; font-size: 16px; border-radius: 5px; cursor: pointer; display: block; width: 100%; margin-top: 20px; }
+        button:hover { background-color: #2980b9; }
+        .result { margin-top: 20px; font-weight: bold; font-size: 18px; text-align: center; color: #d35400; }
+        .correct-ans { color: green; font-weight: bold; display: none; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>每日多益練習 - 0815</h1>
+    
+    <!-- Part 5: 單字文法填空 -->
+    <h2 class="part-title">Part 5: Incomplete Sentences</h2>
+    <div class="question-block" id="q1-block">
+        <p><strong>1.</strong> The manager requested that all employees ------- the new training program by next Friday.</p>
+        <div class="options">
+            <label><input type="radio" name="q1" value="A"> (A) complete</label>
+            <label><input type="radio" name="q1" value="B"> (B) completes</label>
+            <label><input type="radio" name="q1" value="C"> (C) completed</label>
+            <label><input type="radio" name="q1" value="D"> (D) completing</label>
+        </div>
+        <div class="correct-ans" id="ans-q1">正確答案：(A) complete (助動詞省略用法)</div>
+    </div>
+
+    <!-- Part 6: 文意選填 -->
+    <h2 class="part-title">Part 6: Text Completion</h2>
+    <div class="reading-text">
+        <p>Dear Mr. Smith,</p>
+        <p>Thank you for your interest in our company. We have reviewed your resume and would like to invite you for an interview. The interview is scheduled for next Monday at 10:00 AM. Please bring a copy of your reference list. We look forward to <strong>--- 2 ---</strong> you.</p>
+    </div>
+    <div class="question-block" id="q2-block">
+        <p><strong>2.</strong></p>
+        <div class="options">
+            <label><input type="radio" name="q2" value="A"> (A) meet</label>
+            <label><input type="radio" name="q2" value="B"> (B) meeting</label>
+            <label><input type="radio" name="q2" value="C"> (C) met</label>
+            <label><input type="radio" name="q2" value="D"> (D) meetings</label>
+        </div>
+        <div class="correct-ans" id="ans-q2">正確答案：(B) meeting (look forward to + V-ing)</div>
+    </div>
+
+    <!-- Part 7: 閱讀測驗 -->
+    <h2 class="part-title">Part 7: Reading Comprehension</h2>
+    <div class="reading-text">
+        <p><strong>Notice to All Staff:</strong></p>
+        <p>The main elevator will be under maintenance on August 16th from 8:00 AM to 12:00 PM. During this time, please use the service elevator or the stairs located at the end of the hallway. We apologize for any inconvenience this may cause.</p>
+    </div>
+    <div class="question-block" id="q3-block">
+        <p><strong>3.</strong> Why was this notice written?</p>
+        <div class="options">
+            <label><input type="radio" name="q3" value="A"> (A) To announce a new staff member</label>
+            <label><input type="radio" name="q3" value="B"> (B) To inform staff about elevator maintenance</label>
+            <label><input type="radio" name="q3" value="C"> (C) To apologize for late deliveries</label>
+            <label><input type="radio" name="q3" value="D"> (D) To promote a fitness program</label>
+        </div>
+        <div class="correct-ans" id="ans-q3">正確答案：(B) To inform staff about elevator maintenance</div>
+    </div>
+
+    <button onclick="checkAnswers()">送出並對答案</button>
+    <div id="score-display" class="result"></div>
+</div>
+
+<script>
+    // 這裡設定每天的正確答案
+    const correctAnswers = {
+        q1: "A",
+        q2: "B",
+        q3: "B"
+    };
+
+    function checkAnswers() {
+        let score = 0;
+        let total = Object.keys(correctAnswers).length;
+
+        for (let q in correctAnswers) {
+            let selected = document.querySelector(`input[name="${q}"]:checked`);
+            let ansDiv = document.getElementById(`ans-${q}`);
+            
+            // 顯示解析
+            ansDiv.style.display = "block";
+
+            if (selected && selected.value === correctAnswers[q]) {
+                score++;
+                ansDiv.style.color = "green";
+            } else {
+                ansDiv.style.color = "red";
+            }
+        }
+        document.getElementById("score-display").innerText = `你的分數：${score} / ${total}`;
+    }
+</script>
+
+</body>
+</html>
