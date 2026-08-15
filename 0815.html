@@ -7,7 +7,15 @@
     <style>
         body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f9f9f9; }
         .container { background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .part-title { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-top: 30px; }
+        
+        /* 新增：閱讀測驗總說明的專屬樣式 */
+        .reading-test-intro { background-color: #f4f6f7; border: 1px solid #ccd1d9; padding: 20px; margin-top: 20px; margin-bottom: 30px; border-radius: 5px; }
+        .reading-test-intro h2 { text-align: left; color: #2c3e50; margin-top: 0; font-size: 22px; letter-spacing: 1px; margin-bottom: 15px; }
+        .reading-test-intro p { font-size: 15px; color: #333; margin-bottom: 0; text-align: justify; }
+
+        .part-title { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-top: 30px; font-weight: bold; }
+        .directions { font-style: normal; color: #555; margin-top: 10px; margin-bottom: 20px; font-size: 15px; line-height: 1.5; }
+        
         .question-block { margin-bottom: 25px; }
         .options label { display: block; margin: 8px 0; cursor: pointer; }
         .reading-text { background-color: #f1f8ff; padding: 15px; border-left: 4px solid #3498db; margin-bottom: 15px; }
@@ -22,8 +30,20 @@
 <div class="container">
     <h1>每日多益練習 - 0815</h1>
     
+    <!-- 新增：閱讀測驗總說明 -->
+    <div class="reading-test-intro">
+        <h2>READING TEST</h2>
+        <p>In the Reading test, you will read a variety of texts and answer several different types of reading comprehension questions. The entire Reading test will last 75 minutes. There are three parts, and directions are given for each part. You are encouraged to answer as many questions as possible within the time allowed.</p>
+        <p> You must mark your answers on the separate answer sheet. Do not write your answers in your test book.</p>
+    </div>
+    
     <!-- Part 5: 單字文法填空 -->
-    <h2 class="part-title">Part 5: Incomplete Sentences</h2>
+    <h2 class="part-title">PART 5</h2>
+    <div class="directions">
+        <strong>Directions:</strong> A word or phrase is missing in each of the sentences below. Four answer choices are given below each sentence. Select the best answer to complete the sentence. Then mark the letter (A), (B), (C), or (D) on your answer 
+sheet.
+    </div>
+    
     <div class="question-block" id="q1-block">
         <p><strong>1.</strong> The manager requested that all employees ------- the new training program by next Friday.</p>
         <div class="options">
@@ -36,7 +56,12 @@
     </div>
 
     <!-- Part 6: 文意選填 -->
-    <h2 class="part-title">Part 6: Text Completion</h2>
+    <h2 class="part-title">PART 6</h2>
+    <div class="directions">
+        <strong>Directions:</strong> Read the texts that follow. A word, phrase, or sentence is missing in parts of each text. Four answer choices for each question are given below the text. Select the best answer to complete the text. Then mark the letter (A), (B), 
+(C), or (D) on your answer sheet.
+    </div>
+    
     <div class="reading-text">
         <p>Dear Mr. Smith,</p>
         <p>Thank you for your interest in our company. We have reviewed your resume and would like to invite you for an interview. The interview is scheduled for next Monday at 10:00 AM. Please bring a copy of your reference list. We look forward to <strong>--- 2 ---</strong> you.</p>
@@ -53,7 +78,12 @@
     </div>
 
     <!-- Part 7: 閱讀測驗 -->
-    <h2 class="part-title">Part 7: Reading Comprehension</h2>
+    <h2 class="part-title">PART 7</h2>
+    <div class="directions">
+        <strong>Directions:</strong> In this part you will read a selection of texts, such as magazine and newspaper articles, e-mails, and instant messages. Each text or set of texts is followed by several questions. Select the best answer for each question. Then mark the letter (A), (B), 
+(C), or (D) on your answer sheet.
+    </div>
+    
     <div class="reading-text">
         <p><strong>Notice to All Staff:</strong></p>
         <p>The main elevator will be under maintenance on August 16th from 8:00 AM to 12:00 PM. During this time, please use the service elevator or the stairs located at the end of the hallway. We apologize for any inconvenience this may cause.</p>
@@ -74,7 +104,6 @@
 </div>
 
 <script>
-    // 這裡設定每天的正確答案
     const correctAnswers = {
         q1: "A",
         q2: "B",
@@ -89,7 +118,6 @@
             let selected = document.querySelector(`input[name="${q}"]:checked`);
             let ansDiv = document.getElementById(`ans-${q}`);
             
-            // 顯示解析
             ansDiv.style.display = "block";
 
             if (selected && selected.value === correctAnswers[q]) {
